@@ -38,7 +38,7 @@ service cloud.firestore {
     }
 
     match /config/{d} {
-      allow read: if isMember();
+      allow read: if isMember() || d == 'loja';   // a lojinha pública lê o WhatsApp e as formas de entrega
       allow write: if isAdmin();
     }
 
@@ -100,6 +100,30 @@ service cloud.firestore {
     }
 
     // Capas e fotos enviadas pelo painel (imagem reduzida, guardada como texto).
+    // Lojinha: cartelas e kits. Qualquer pessoa vê os disponíveis e esgotados; só as administradoras mudam.
+    match /loja/{id} {
+      allow read: if isAdmin() || resource.data.situacao in ['disponivel', 'esgotado'];
+      allow write: if isAdmin();
+    }
+
+    // Pedidos da lojinha: qualquer pessoa cria (sem login), só as administradoras leem, mudam e apagam.
+    match /pedidos/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['tipo', 'codigo', 'nome', 'fone', 'entrega', 'obs', 'itens', 'total', 'livro', 'ideia', 'situacao', 'criadoEm'])
+        && request.resource.data.tipo in ['pedido', 'especial']
+        && request.resource.data.situacao == 'Novo'
+        && request.resource.data.criadoEm == request.time
+        && request.resource.data.codigo is string && request.resource.data.codigo.size() <= 12
+        && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 80
+        && request.resource.data.fone is string && request.resource.data.fone.size() > 0 && request.resource.data.fone.size() <= 30
+        && request.resource.data.entrega is string && request.resource.data.entrega.size() <= 120
+        && request.resource.data.obs is string && request.resource.data.obs.size() <= 600
+        && request.resource.data.livro is string && request.resource.data.livro.size() <= 200
+        && request.resource.data.ideia is string && request.resource.data.ideia.size() <= 1000
+        && request.resource.data.itens is list && request.resource.data.itens.size() <= 40
+        && request.resource.data.total is number && request.resource.data.total >= 0 && request.resource.data.total < 100000;
+      allow read, update, delete: if isAdmin();
+    }
+
     // Capas dos livros, fotos dos especiais e ilustrações dos cadernos: abertas, porque aparecem nos Especiais públicos.
     match /capas/{id} {
       allow read: if true;

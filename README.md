@@ -66,3 +66,15 @@ No painel, os campos de texto longo (Texto do Baú, Resumo da obra e Reflexões 
 ## Ícone e rodapé
 
 O ícone do site (livro aberto) está em `favicon.svg`, com versões em PNG (`favicon-32.png`, `apple-touch-icon.png`, `icone-192.png`, `icone-512.png`) e `site.webmanifest` para quando a leitora salva o site na tela inicial do celular. O rodapé traz contato (e-mail e Instagram), o link da Comunidade do WhatsApp (só para quem entrou), o aviso de privacidade, os direitos dos textos e o botão de voltar ao topo; tudo fica em `index.html`.
+
+## Lojinha
+
+`loja.html` é a lojinha de adesivos da Taís, aberta a qualquer pessoa (sem login): cartelas e kits, sacola que soma os valores e pedido sem pagamento. O pedido vai para a coleção `pedidos` e a pessoa recebe a mensagem pronta para mandar no WhatsApp da Taís; cobrança e entrega são combinadas por lá.
+
+No painel, aba **Lojinha**:
+- **Resumo do mês**: vendido (pedidos Pago, Em produção e Entregue), em aberto (Novo e Combinado) e as cartelas mais pedidas.
+- **Pedidos**: a caixa de entrada, com a situação de cada pedido (Novo → Combinado → Pago → Em produção → Entregue, ou Cancelado), botão para responder no WhatsApp e, nos pedidos especiais, o campo do valor combinado.
+- **Cartelas e kits**: título, autora, grupo (acervo do clube ou outras leituras), descrição, opções e preços (uma por linha, `nome | valor`), imagem, situação (Disponível, Esgotado, Escondido), destaque e ordem. Um kit escolhe as cartelas que traz; sem imagem própria, mostra as capas delas. O botão **Importar as 19 cartelas iniciais** cria a primeira leva, escondida e sem preço, com as imagens da pasta `loja/`.
+- **Configurações**: o número de WhatsApp da Taís, se a lojinha está aberta, o aviso do topo e as formas de entrega (em `config/loja`).
+
+Regras: qualquer pessoa lê os produtos Disponíveis e Esgotados e `config/loja`, e só **cria** pedidos (campos e tamanhos conferidos); só as administradoras leem, mudam e apagam pedidos.

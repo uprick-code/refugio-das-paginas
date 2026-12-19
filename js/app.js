@@ -2,10 +2,10 @@
 import {
   auth, db, entrar, trocarSenha, onAuthStateChanged, signOut, esc, usuarioDoEmail, isAdminEmail,
   dataExtenso, dataCurta, hojeISO, diasAte, parseData, MESES_CAP, capaHTML, ligarTema
-} from "./firebase.js?v=20261101h";
-import { enfeitarRosto, planta } from "./ornamentos.js?v=20261101h";
-import { iniciarBau, pararBau, abrirTextoPeloEndereco } from "./bau.js?v=20261101h";
-import { cardCaderno, pintarCartoes, abrirCadernoPeloEndereco, fecharCaderno, contextoCaderno } from "./caderno.js?v=20261101h";
+} from "./firebase.js?v=20261219a";
+import { enfeitarRosto, planta } from "./ornamentos.js?v=20261219a";
+import { iniciarBau, pararBau, abrirTextoPeloEndereco } from "./bau.js?v=20261219a";
+import { cardCaderno, pintarCartoes, abrirCadernoPeloEndereco, fecharCaderno, contextoCaderno } from "./caderno.js?v=20261219a";
 import {
   doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, collection, onSnapshot, query, orderBy, where, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -16,6 +16,7 @@ const TRECHOS = ["Sem spoiler", "Até a metade", "Livro inteiro"];
 
 enfeitarRosto();
 ligarTema($("#themeBtn"));
+document.querySelectorAll(".ano-atual").forEach(x => { x.textContent = new Date().getFullYear(); });
 $("#btnTopo").addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); $(".brand")?.focus({ preventScroll: true }); });
 
 const estado = {

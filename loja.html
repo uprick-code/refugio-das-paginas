@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lojinha · Refúgio das Páginas</title>
+<meta name="description" content="Adesivos literários criados pela Taís Rick, sob encomenda: cartelas e kits inspirados nos livros do clube Refúgio das Páginas.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F5F0E6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Courier+Prime:wght@400;700&family=Lora:ital@0;1&family=Caveat:wght@600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css?v=20261219a">
+<script>
+  window.addEventListener("error", (e) => {
+    if (!/\.js/.test(e.filename || (e.target && e.target.src) || "")) return;
+    const p = document.getElementById("lojaErro"); if (p) p.hidden = false;
+  }, true);
+</script>
+</head>
+<body class="loja">
+<nav class="top"><div class="wrap loja-topo">
+  <a class="brand" href="index.html">Refúgio das Páginas</a>
+  <span class="loja-rotulo">Lojinha</span>
+  <button class="btn solid loja-sacola-btn" type="button" id="btnSacola">Sacola <span class="loja-n" id="nSacola">0</span></button>
+</div></nav>
+
+<p class="loja-aviso" id="lojaErro" hidden>Não foi possível abrir a lojinha. Recarregue a página (no computador, Ctrl+Shift+R).</p>
+
+<header class="loja-hero"><div class="wrap">
+  <div>
+    <p class="loja-mao">criados pela Taís, feitos sob encomenda</p>
+    <h1>Adesivos para quem vive entre páginas</h1>
+    <p class="loja-lead">Cartelas e kits inspirados nos livros do clube e em outras leituras queridas: personagens, cenários, frases e pequenos objetos para enfeitar cadernos, bookjournals e marcadores.</p>
+    <ol class="loja-passos">
+      <li><b>Escolha</b> as cartelas e coloque na sacola.</li>
+      <li><b>Envie</b> o pedido: ele chega para a Taís e abre o WhatsApp.</li>
+      <li><b>Combine</b> pagamento e entrega direto com ela.</li>
+    </ol>
+    <p class="loja-info" id="lojaInfo" hidden></p>
+  </div>
+  <div class="loja-leque" id="leque" aria-hidden="true"></div>
+</div></header>
+
+<main>
+<section class="loja-vitrine" id="vitrine"><div class="wrap">
+  <h2>As cartelas e os kits</h2>
+  <div class="loja-filtros" role="group" aria-label="Filtrar">
+    <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+    <button type="button" data-f="clube" aria-pressed="false">Do acervo do clube</button>
+    <button type="button" data-f="outras" aria-pressed="false">Outras leituras</button>
+    <button type="button" data-f="kit" aria-pressed="false" id="filtroKit" hidden>Kits</button>
+    <input type="search" id="busca" placeholder="Buscar livro ou autora" aria-label="Buscar livro ou autora">
+  </div>
+  <p class="small" id="lojaCarregando">Carregando as cartelas…</p>
+  <div class="loja-grade" id="grade"></div>
+</div></section>
+
+<section class="loja-especial"><div class="wrap">
+  <div>
+    <h2>Uma cartela do seu livro favorito</h2>
+    <p>A Taís também cria cartelas sob encomenda, a partir de um livro que você ama. Conte qual é e o que não pode faltar: personagem, cenário, uma frase.</p>
+    <p class="small">O pedido especial segue pelo mesmo caminho: chega para a Taís e abre o WhatsApp para combinar prazo e valor.</p>
+  </div>
+  <form class="caixa" id="formEsp" autocomplete="on">
+    <div class="field"><label for="eLivro">Livro e autora</label><input id="eLivro" required maxlength="200" placeholder="Ex.: A vegetariana, Han Kang"></div>
+    <div class="field"><label for="eIdeia">O que não pode faltar</label><textarea id="eIdeia" rows="3" maxlength="1000" placeholder="Personagens, objetos, uma frase marcante…"></textarea></div>
+    <div class="field"><label for="eNome">Seu nome</label><input id="eNome" required maxlength="80" autocomplete="name"></div>
+    <div class="field"><label for="eFone">Seu WhatsApp</label><input id="eFone" required maxlength="30" inputmode="tel" autocomplete="tel" placeholder="(48) 99999-9999"></div>
+    <input id="eSite" class="loja-mel" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn solid" type="submit">Enviar pedido especial</button>
+    <p class="erro" id="eErro" role="alert"></p>
+  </form>
+</div></section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rod-grid">
+      <div class="rod-sobre">
+        <span class="brand">Refúgio das Páginas</span>
+        <p class="small">Clube de leitura com curadoria e mediação de Taís Rick. <a href="index.html#conhecer">Conheça os Especiais do clube</a>.</p>
+      </div>
+      <div>
+        <h2 class="rod-tit">Fale com a gente</h2>
+        <ul class="rod-lista">
+          <li><a href="mailto:taiseibt@gmail.com">taiseibt@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/taiseamauri/" target="_blank" rel="noopener">Instagram @taiseamauri ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="rod-tit">Seus dados</h2>
+        <p class="small">O pedido guarda só seu nome, seu WhatsApp e os itens escolhidos, e só a Taís vê. Para apagar, escreva para o e-mail acima.</p>
+      </div>
+    </div>
+    <div class="rod-fim">
+      <span>© <span class="ano-atual">2026</span> Refúgio das Páginas · Cartelas, adesivos e textos © Taís Rick, todos os direitos reservados</span>
+      <span class="rod-botoes"><button class="theme-btn" type="button" id="btnTopo">↑ Voltar ao topo</button></span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="loja-dlg" id="dProd" aria-labelledby="prodTitulo"><div class="loja-dlg-in" id="prodBox"></div></dialog>
+<dialog class="loja-dlg loja-dlg-lado" id="dSacola" aria-label="Sua sacola"><div class="loja-dlg-in" id="sacBox"></div></dialog>
+<dialog class="loja-dlg" id="dFim" aria-label="Pedido enviado"><div class="loja-dlg-in" id="fimBox"></div></dialog>
+
+<script type="module" src="js/loja.js?v=20261219a"></script>
+</body>
+</html>
