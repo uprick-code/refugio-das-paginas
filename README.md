@@ -73,7 +73,7 @@ O ícone do site (livro aberto) está em `favicon.svg`, com versões em PNG (`fa
 
 No painel, aba **Lojinha**:
 - **Resumo do mês**: vendido (pedidos Pago, Em produção e Entregue), em aberto (Novo e Combinado) e as cartelas mais pedidas.
-- **Pedidos**: a caixa de entrada, com a situação de cada pedido (Novo → Combinado → Pago → Em produção → Entregue, ou Cancelado), botão para responder no WhatsApp e, nos pedidos especiais, o campo do valor combinado.
+- **Pedidos**: a caixa de entrada, com a situação de cada pedido (Novo → Combinado → Pago → Em produção → Entregue, ou Cancelado), botões **WhatsApp** e **E-mail** que abrem a resposta já escrita com o número do pedido (modelo editável em Configurações, com `{nome}`, `{pedido}`, `{itens}` e `{total}`) e, nos pedidos especiais, o campo do valor combinado. O e-mail é obrigatório no pedido.
 - **Cartelas e kits**: título, autora, grupo (acervo do clube ou outras leituras), descrição, opções e preços (uma por linha, `nome | valor`), imagem, situação (Disponível, Esgotado, Escondido), destaque e ordem. Um kit escolhe as cartelas que traz; sem imagem própria, mostra as capas delas. O botão **Importar as 19 cartelas iniciais** cria a primeira leva, escondida e sem preço, com as imagens da pasta `loja/`.
 - **Configurações**: o número de WhatsApp da Taís, se a lojinha está aberta, o aviso do topo e as formas de entrega (em `config/loja`).
 

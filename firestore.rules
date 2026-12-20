@@ -108,13 +108,14 @@ service cloud.firestore {
 
     // Pedidos da lojinha: qualquer pessoa cria (sem login), só as administradoras leem, mudam e apagam.
     match /pedidos/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['tipo', 'codigo', 'nome', 'fone', 'entrega', 'obs', 'itens', 'total', 'livro', 'ideia', 'situacao', 'criadoEm'])
+      allow create: if request.resource.data.keys().hasOnly(['tipo', 'codigo', 'nome', 'fone', 'email', 'entrega', 'obs', 'itens', 'total', 'livro', 'ideia', 'situacao', 'criadoEm'])
         && request.resource.data.tipo in ['pedido', 'especial']
         && request.resource.data.situacao == 'Novo'
         && request.resource.data.criadoEm == request.time
         && request.resource.data.codigo is string && request.resource.data.codigo.size() <= 12
         && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 80
         && request.resource.data.fone is string && request.resource.data.fone.size() > 0 && request.resource.data.fone.size() <= 30
+        && (!('email' in request.resource.data) || (request.resource.data.email is string && request.resource.data.email.size() <= 120 && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')))
         && request.resource.data.entrega is string && request.resource.data.entrega.size() <= 120
         && request.resource.data.obs is string && request.resource.data.obs.size() <= 600
         && request.resource.data.livro is string && request.resource.data.livro.size() <= 200

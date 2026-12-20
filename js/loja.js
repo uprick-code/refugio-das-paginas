@@ -1,7 +1,7 @@
 // Lojinha (pública, sem login): vitrine de cartelas e kits, sacola que soma os valores e pedido
 // guardado para a Taís (coleção "pedidos") + mensagem pronta para o WhatsApp dela. Sem pagamento no site.
-import { db, esc, carregarCapas } from "./firebase.js?v=20261219b";
-import { brl, CONFIG_PADRAO, imgLoja, fotoProduto, precoMin, foneWa } from "./loja-comum.js?v=20261219b";
+import { db, esc, carregarCapas } from "./firebase.js?v=20261219c";
+import { brl, CONFIG_PADRAO, imgLoja, fotoProduto, precoMin, foneWa } from "./loja-comum.js?v=20261219c";
 import {
   doc, getDoc, getDocs, addDoc, collection, query, where, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -108,6 +108,7 @@ function abrirSacola() {
     ${aberta ? `<form id="fPed" class="loja-form" autocomplete="on">
       <div class="field"><label for="pNome">Seu nome</label><input id="pNome" required maxlength="80" autocomplete="name"></div>
       <div class="field"><label for="pFone">Seu WhatsApp</label><input id="pFone" required maxlength="30" inputmode="tel" autocomplete="tel" placeholder="(48) 99999-9999"></div>
+      <div class="field"><label for="pEmail">Seu e-mail</label><input id="pEmail" type="email" required maxlength="120" autocomplete="email" placeholder="voce@exemplo.com"></div>
       <div class="field"><label for="pEnt">Entrega</label><select id="pEnt">${(L.config.entregas || []).map(t => `<option>${esc(t)}</option>`).join("")}</select></div>
       <div class="field"><label for="pObs">Observação (opcional)</label><textarea id="pObs" rows="2" maxlength="600" placeholder="Ex.: é para presente"></textarea></div>
       <input id="pSite" class="loja-mel" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -128,6 +129,16 @@ function abrirSacola() {
   if (!$("#dSacola").open) $("#dSacola").showModal();
 }
 
+// Guarda o pedido. Se as regras do Firebase ainda forem as antigas (sem o campo e-mail), guarda o e-mail na observação.
+async function guardarPedido(ped) {
+  try { await addDoc(collection(db, "pedidos"), ped); }
+  catch (err) {
+    if (!ped.email) throw err;
+    const { email, ...resto } = ped;
+    resto.obs = [resto.obs, "E-mail: " + email].filter(Boolean).join(" · ").slice(0, 600);
+    await addDoc(collection(db, "pedidos"), resto);
+  }
+}
 function podeEnviar() {
   try { const t = Number(localStorage.getItem("refugio-ultimo-pedido") || 0); if (Date.now() - t < 60000) return false; } catch (e) {}
   return true;
@@ -142,12 +153,12 @@ async function enviarPedido(ev) {
   const btn = ev.target.querySelector("button[type=submit]"); btn.disabled = true;
   const itens = L.sacola.map(i => ({ id: i.id, titulo: achar(i.id).titulo, opcao: i.opcao, q: i.q, valor: valorDe(i) }));
   const ped = {
-    tipo: "pedido", codigo: codigo("R"), nome: $("#pNome").value.trim().slice(0, 80), fone: $("#pFone").value.trim().slice(0, 30),
+    tipo: "pedido", codigo: codigo("R"), nome: $("#pNome").value.trim().slice(0, 80), fone: $("#pFone").value.trim().slice(0, 30), email: $("#pEmail").value.trim().slice(0, 120),
     entrega: $("#pEnt").value.slice(0, 120), obs: $("#pObs").value.trim().slice(0, 600), itens, total: total(), livro: "", ideia: "",
     situacao: "Novo", criadoEm: serverTimestamp()
   };
   try {
-    await addDoc(collection(db, "pedidos"), ped);
+    await guardarPedido(ped);
   } catch (err) {
     console.error(err); btn.disabled = false;
     erro.textContent = "Não foi possível enviar o pedido. Confira sua conexão e tente de novo."; return;
@@ -168,11 +179,11 @@ async function enviarEspecial(ev) {
   if (!podeEnviar()) { erro.textContent = "Você acabou de enviar um pedido. Espere um minutinho para mandar outro."; return; }
   const btn = ev.target.querySelector("button[type=submit]"); btn.disabled = true;
   const ped = {
-    tipo: "especial", codigo: codigo("E"), nome: $("#eNome").value.trim().slice(0, 80), fone: $("#eFone").value.trim().slice(0, 30),
+    tipo: "especial", codigo: codigo("E"), nome: $("#eNome").value.trim().slice(0, 80), fone: $("#eFone").value.trim().slice(0, 30), email: $("#eEmail").value.trim().slice(0, 120),
     entrega: "", obs: "", itens: [], total: 0, livro: $("#eLivro").value.trim().slice(0, 200), ideia: $("#eIdeia").value.trim().slice(0, 1000),
     situacao: "Novo", criadoEm: serverTimestamp()
   };
-  try { await addDoc(collection(db, "pedidos"), ped); }
+  try { await guardarPedido(ped); }
   catch (err) { console.error(err); btn.disabled = false; erro.textContent = "Não foi possível enviar. Tente de novo."; return; }
   marcarEnvio(); btn.disabled = false; ev.target.reset();
   telaFinal(ped.codigo, `Olá, Taís! Fiz o pedido especial ${ped.codigo} na Lojinha do Refúgio:\nLivro: ${ped.livro}\nIdeia: ${ped.ideia || "—"}\n${ped.nome}`);

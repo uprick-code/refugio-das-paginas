@@ -1,10 +1,10 @@
 // Caderno de leitura: um formato dos Especiais inspirado nos cadernos da Taís.
 // Abertura, coleção de livros, ficha de cada livro, reflexões das leitoras e imagem para redes sociais.
-import { db, esc, capaHTML } from "./firebase.js?v=20261219b";
+import { db, esc, capaHTML } from "./firebase.js?v=20261219c";
 import {
   doc, getDoc, getDocs, addDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { paragrafosHTML, semMarcas } from "./texto.js?v=20261219b";
+import { paragrafosHTML, semMarcas } from "./texto.js?v=20261219c";
 
 /* ================= temas ================= */
 export const TEMAS = {

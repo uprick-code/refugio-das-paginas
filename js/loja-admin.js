@@ -1,6 +1,6 @@
 // Painel: Lojinha (resumo do mês, pedidos, cartelas e kits, configurações).
-import { db, esc, prepararIlustracao, guardarCapaNoCache, carregarCapas, MESES_CAP } from "./firebase.js?v=20261219b";
-import { brl, CONFIG_PADRAO, imgLoja, fotoProduto, precoMin, foneWa, SITUACOES, VENDIDO } from "./loja-comum.js?v=20261219b";
+import { db, esc, prepararIlustracao, guardarCapaNoCache, carregarCapas, MESES_CAP } from "./firebase.js?v=20261219c";
+import { brl, CONFIG_PADRAO, imgLoja, fotoProduto, precoMin, foneWa, SITUACOES, VENDIDO } from "./loja-comum.js?v=20261219c";
 import {
   doc, setDoc, updateDoc, deleteDoc, collection, onSnapshot, writeBatch
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -95,6 +95,8 @@ export function iniciarLojaAdmin() {
         <div class="checks" style="align-self:end"><label><input type="checkbox" id="cfAberta"> Lojinha aberta para pedidos</label></div>
       </div>
       <div class="field"><label for="cfAviso">Aviso no topo da lojinha (opcional)</label><input id="cfAviso" maxlength="200" placeholder="Produção em até 10 dias. Entregas nos encontros do clube."></div>
+      <div class="field"><label for="cfMsg">Mensagem padrão para responder</label><textarea id="cfMsg" rows="4" maxlength="800"></textarea>
+        <span class="small">Usada nos botões WhatsApp e E-mail de cada pedido. Marcadores: <code>{nome}</code>, <code>{pedido}</code>, <code>{itens}</code>, <code>{total}</code>.</span></div>
       <div class="field"><label for="cfEnt">Formas de entrega</label><textarea id="cfEnt" rows="3"></textarea><span class="small">Uma por linha.</span></div>
       <button class="btn solid" type="submit">Salvar configurações</button>
       <p class="ok" id="cfOk" role="status"></p><p class="erro" id="cfErro" role="alert"></p>
@@ -126,6 +128,7 @@ export function iniciarLojaAdmin() {
     A.config = { ...CONFIG_PADRAO, ...(s.exists() ? s.data() : {}) };
     $("#cfWa").value = A.config.whatsapp || ""; $("#cfAberta").checked = A.config.aberta !== false;
     $("#cfAviso").value = A.config.aviso || ""; $("#cfEnt").value = (A.config.entregas || []).join("\n");
+    $("#cfMsg").value = A.config.mensagem || MSG_PADRAO; renderPedidos();
   }, err => console.error(err));
 }
 
@@ -157,6 +160,15 @@ function renderResumo() {
 }
 
 /* ---------- pedidos ---------- */
+export const MSG_PADRAO = "Olá, {nome}! Aqui é a Taís, do Refúgio das Páginas. Recebi seu pedido {pedido} na Lojinha:\n{itens}\nTotal: {total}\nVamos combinar o pagamento e a entrega?";
+// Texto pronto para responder, com o número do pedido. A Taís muda o modelo em Configurações.
+function mensagemPara(p) {
+  const itens = p.tipo === "especial" ? `Pedido especial: ${p.livro || ""}`
+    : (p.itens || []).map(i => `• ${i.q}× ${i.titulo} (${i.opcao})`).join("\n");
+  const total = p.tipo === "especial" && !Number(p.total) ? "a combinar" : brl(p.total);
+  return (A.config.mensagem || MSG_PADRAO).replace(/\{nome\}/g, String(p.nome || "").split(" ")[0])
+    .replace(/\{pedido\}/g, p.codigo || "").replace(/\{itens\}/g, itens).replace(/\{total\}/g, total);
+}
 function renderPedidos() {
   const novos = A.pedidos.filter(p => p.situacao === "Novo").length;
   const selo = document.getElementById("lojaNovos");
@@ -167,14 +179,16 @@ function renderPedidos() {
     const itens = p.tipo === "especial"
       ? `<b>Pedido especial</b><br>${esc(p.livro)}${p.ideia ? `<div class="small">${esc(p.ideia)}</div>` : ""}`
       : (p.itens || []).map(i => `${i.q}× ${esc(i.titulo)} <span class="small">(${esc(i.opcao)})</span>`).join("<br>");
-    const wa = foneWa(p.fone);
+    const wa = foneWa(p.fone), txt = mensagemPara(p);
+    const email = p.email || (String(p.obs || "").match(/E-mail: (\S+@\S+)/) || [])[1] || "";
     return `<tr class="${p.situacao === "Novo" ? "loja-novo" : ""}">
       <td><b>${esc(p.codigo || p.id.slice(0, 6))}</b><div class="small">${d.toLocaleDateString("pt-BR")} ${d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</div></td>
-      <td>${esc(p.nome)}<div class="small">${esc(p.fone)}</div>${p.entrega ? `<div class="small">${esc(p.entrega)}</div>` : ""}${p.obs ? `<div class="small">Obs.: ${esc(p.obs)}</div>` : ""}</td>
+      <td>${esc(p.nome)}<div class="small">${esc(p.fone)}</div>${email ? `<div class="small">${esc(email)}</div>` : ""}${p.entrega ? `<div class="small">${esc(p.entrega)}</div>` : ""}${p.obs ? `<div class="small">Obs.: ${esc(p.obs)}</div>` : ""}</td>
       <td>${itens}</td>
       <td>${p.tipo === "especial" ? `<input class="loja-valor" type="number" min="0" step="0.5" value="${Number(p.total) || ""}" data-valor="${esc(p.id)}" aria-label="Valor combinado" placeholder="R$">` : `<b>${brl(p.total)}</b>`}</td>
       <td><select data-sit="${esc(p.id)}" aria-label="Situação do pedido">${SITUACOES.map(s => `<option${s === p.situacao ? " selected" : ""}>${s}</option>`).join("")}</select></td>
-      <td style="white-space:nowrap">${wa ? `<a class="btn mini loja-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener">Responder</a>` : ""}
+      <td class="loja-resp">${wa ? `<a class="btn mini loja-wa" href="https://wa.me/${wa}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+        ${email ? `<a class="btn mini" href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Seu pedido ${p.codigo || ""} na Lojinha do Refúgio`)}&body=${encodeURIComponent(txt)}">E-mail</a>` : ""}
         <button class="btn mini perigo" type="button" data-apagaped="${esc(p.id)}">Apagar</button></td></tr>`;
   }).join("") : `<tr><td colspan="6" class="vazio">Nenhum pedido ${A.filtro === "abertos" ? "em aberto" : "aqui"}.</td></tr>`;
 }
@@ -323,7 +337,8 @@ async function salvarConfig(ev) {
   try {
     await setDoc(doc(db, "config", "loja"), {
       whatsapp: $("#cfWa").value.trim(), aberta: $("#cfAberta").checked, aviso: $("#cfAviso").value.trim().slice(0, 200),
-      entregas: entregas.length ? entregas : CONFIG_PADRAO.entregas
+      entregas: entregas.length ? entregas : CONFIG_PADRAO.entregas,
+      mensagem: $("#cfMsg").value.trim().slice(0, 800) || MSG_PADRAO
     });
     $("#cfOk").textContent = "Configurações salvas.";
   } catch (err) { console.error(err); $("#cfErro").textContent = "Não foi possível salvar. Tente de novo."; }

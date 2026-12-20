@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#F5F0E6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Courier+Prime:wght@400;700&family=Lora:ital@0;1&family=Caveat:wght@600&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=20261219b">
+<link rel="stylesheet" href="css/estilo.css?v=20261219c">
 <script>
   window.addEventListener("error", (e) => {
     if (!/\.js/.test(e.filename || (e.target && e.target.src) || "")) return;
@@ -68,6 +68,7 @@
     <div class="field"><label for="eIdeia">O que não pode faltar</label><textarea id="eIdeia" rows="3" maxlength="1000" placeholder="Personagens, objetos, uma frase marcante…"></textarea></div>
     <div class="field"><label for="eNome">Seu nome</label><input id="eNome" required maxlength="80" autocomplete="name"></div>
     <div class="field"><label for="eFone">Seu WhatsApp</label><input id="eFone" required maxlength="30" inputmode="tel" autocomplete="tel" placeholder="(48) 99999-9999"></div>
+    <div class="field"><label for="eEmail">Seu e-mail</label><input id="eEmail" type="email" required maxlength="120" autocomplete="email" placeholder="voce@exemplo.com"></div>
     <input id="eSite" class="loja-mel" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn solid" type="submit">Enviar pedido especial</button>
     <p class="erro" id="eErro" role="alert"></p>
@@ -91,7 +92,7 @@
       </div>
       <div>
         <h2 class="rod-tit">Seus dados</h2>
-        <p class="small">O pedido guarda só seu nome, seu WhatsApp e os itens escolhidos, e só a Taís vê. Para apagar, escreva para o e-mail acima.</p>
+        <p class="small">O pedido guarda só seu nome, seu WhatsApp, seu e-mail e os itens escolhidos, e só a Taís vê. Para apagar, escreva para o e-mail acima.</p>
       </div>
     </div>
     <div class="rod-fim">
@@ -105,6 +106,6 @@
 <dialog class="loja-dlg loja-dlg-lado" id="dSacola" aria-label="Sua sacola"><div class="loja-dlg-in" id="sacBox"></div></dialog>
 <dialog class="loja-dlg" id="dFim" aria-label="Pedido enviado"><div class="loja-dlg-in" id="fimBox"></div></dialog>
 
-<script type="module" src="js/loja.js?v=20261219b"></script>
+<script type="module" src="js/loja.js?v=20261219c"></script>
 </body>
 </html>
