@@ -1,5 +1,5 @@
 // Peças da lojinha usadas na vitrine (loja.js) e no painel (loja-admin.js).
-import { capaHTML } from "./firebase.js?v=20261219a";
+import { capaHTML } from "./firebase.js?v=20261219b";
 
 export const brl = (v) => (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 export const CONFIG_PADRAO = {

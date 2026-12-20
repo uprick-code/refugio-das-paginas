@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;700&family=Patrick+Hand+SC&family=Playfair+Display:wght@800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Courier+Prime:wght@400;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap">
-<link rel="stylesheet" href="css/estilo.css?v=20261219a">
+<link rel="stylesheet" href="css/estilo.css?v=20261219b">
 </head>
 <body>
 
@@ -34,12 +34,12 @@
       <a href="#estante">Estante</a>
       <a href="#memorias" id="linkMemorias" hidden>Memórias</a>
       <a href="#bau" id="linkBau" hidden>Baú da Escrita</a>
-      <a href="loja.html">Lojinha</a>
-      <a href="#como-funciona">Combinados</a>
+      <a href="loja.html" class="so-menu">Lojinha</a>
+      <a href="#como-funciona" class="so-menu">Combinados</a>
       <a href="admin.html" id="linkPainel" hidden>Painel da Taís</a>
       <div class="menu-conta"><span id="nomeMenu"></span><span style="display:flex;gap:16px"><button class="linkbtn" type="button" data-trocar-senha>Trocar senha</button><button class="linkbtn" type="button" id="btnSairMenu">Sair</button></span></div>
     </div>
-    <div class="quem-sou" id="quemSou" hidden><a href="admin.html" id="linkPainelTopo" class="painel-topo" hidden>Painel da Taís</a><span id="nomeTopo"></span><button class="linkbtn" type="button" data-trocar-senha>Trocar senha</button><button class="linkbtn" type="button" id="btnSair">Sair</button></div>
+    <div class="quem-sou" id="quemSou" hidden><a href="loja.html" class="loja-topo-btn"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 17.2l-2.1-2a1.3 1.3 0 0 1 2.1-1.5 1.3 1.3 0 0 1 2.1 1.5z" fill="currentColor"/></svg>Lojinha</a><a href="admin.html" id="linkPainelTopo" class="painel-topo" hidden>Painel da Taís</a><span id="nomeTopo"></span><a href="#como-funciona" class="linkbtn">Combinados</a><button class="linkbtn" type="button" data-trocar-senha>Trocar senha</button><button class="linkbtn" type="button" id="btnSair">Sair</button></div>
   </div>
 </nav>
 
@@ -261,6 +261,6 @@
     if (c && !c.hidden) c.innerHTML = 'Não foi possível abrir esta página. Recarregue com <b>Ctrl+Shift+R</b> (no celular, feche a aba e abra de novo).<br><small style="opacity:.7">' + (e.message || "") + '</small>';
   }, true);
 </script>
-<script type="module" src="js/app.js?v=20261219a"></script>
+<script type="module" src="js/app.js?v=20261219b"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // Painel: Lojinha (resumo do mês, pedidos, cartelas e kits, configurações).
-import { db, esc, prepararIlustracao, guardarCapaNoCache, carregarCapas, MESES_CAP } from "./firebase.js?v=20261219a";
-import { brl, CONFIG_PADRAO, imgLoja, fotoProduto, precoMin, foneWa, SITUACOES, VENDIDO } from "./loja-comum.js?v=20261219a";
+import { db, esc, prepararIlustracao, guardarCapaNoCache, carregarCapas, MESES_CAP } from "./firebase.js?v=20261219b";
+import { brl, CONFIG_PADRAO, imgLoja, fotoProduto, precoMin, foneWa, SITUACOES, VENDIDO } from "./loja-comum.js?v=20261219b";
 import {
   doc, setDoc, updateDoc, deleteDoc, collection, onSnapshot, writeBatch
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";

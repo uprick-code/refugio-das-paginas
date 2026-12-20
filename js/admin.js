@@ -3,7 +3,7 @@ import {
   auth, db, firebaseConfig, onAuthStateChanged, signOut, esc, emailDe, usuarioDoEmail, isAdminEmail,
   normalizaUsuario, dataCurta, hojeISO, capaHTML, ligarTema, ADMINS, prepararCapa, prepararIlustracao, guardarCapaNoCache,
   prepararFoto, tamanhoLegivel
-} from "./firebase.js?v=20261219a";
+} from "./firebase.js?v=20261219b";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { initializeAuth, inMemoryPersistence, createUserWithEmailAndPassword, signOut as sairDe }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -11,10 +11,10 @@ import {
   doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc, collection, onSnapshot, query, orderBy,
   serverTimestamp, writeBatch, where, increment
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { ACERVO_INICIAL } from "./acervo-inicial.js?v=20261219a";
-import { iniciarLojaAdmin } from "./loja-admin.js?v=20261219a";
-import { iniciarBauAdmin } from "./bau-admin.js?v=20261219a";
-import { abrirLivrosCaderno, apagarLivrosDoCaderno, renderImportarCadernos, sincronizarPubCadernos } from "./caderno-admin.js?v=20261219a";
+import { ACERVO_INICIAL } from "./acervo-inicial.js?v=20261219b";
+import { iniciarLojaAdmin } from "./loja-admin.js?v=20261219b";
+import { iniciarBauAdmin } from "./bau-admin.js?v=20261219b";
+import { abrirLivrosCaderno, apagarLivrosDoCaderno, renderImportarCadernos, sincronizarPubCadernos } from "./caderno-admin.js?v=20261219b";
 
 const $ = (s) => document.querySelector(s);
 ligarTema($("#themeBtn"));

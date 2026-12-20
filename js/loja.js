@@ -1,7 +1,7 @@
 // Lojinha (pública, sem login): vitrine de cartelas e kits, sacola que soma os valores e pedido
 // guardado para a Taís (coleção "pedidos") + mensagem pronta para o WhatsApp dela. Sem pagamento no site.
-import { db, esc, carregarCapas } from "./firebase.js?v=20261219a";
-import { brl, CONFIG_PADRAO, imgLoja, fotoProduto, precoMin, foneWa } from "./loja-comum.js?v=20261219a";
+import { db, esc, carregarCapas } from "./firebase.js?v=20261219b";
+import { brl, CONFIG_PADRAO, imgLoja, fotoProduto, precoMin, foneWa } from "./loja-comum.js?v=20261219b";
 import {
   doc, getDoc, getDocs, addDoc, collection, query, where, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
